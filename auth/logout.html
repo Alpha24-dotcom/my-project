@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - WRPlumb</title>
+</head>
+<body>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryPortal = urlParams.get('portal');
+        let portal = queryPortal;
+        if (!portal) {
+            try { portal = sessionStorage.getItem('wrplumb_portal'); } catch (e) {}
+        }
+        const validPortals = ['admin', 'hr', 'inspector'];
+        portal = validPortals.includes(String(portal || '').toLowerCase()) ? String(portal).toLowerCase() : 'admin';
+
+        const logoutApi = '../api/admin/logout.php?portal=' + encodeURIComponent(portal);
+
+        // Call logout API
+        fetch(logoutApi, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'X-WRPLUMB-PORTAL': portal }
+        })
+        .then(() => {
+            try { sessionStorage.removeItem('wrplumb_portal'); } catch (e) {}
+            const dest = portal === 'admin' ? '../admin/home.html' : '../staff/home.html';
+            window.location.href = dest + '?portal=' + encodeURIComponent(portal);
+        })
+        .catch(() => {
+            try { sessionStorage.removeItem('wrplumb_portal'); } catch (e) {}
+            const fallbackDest = portal === 'admin' ? '../admin/home.html' : '../staff/home.html';
+            window.location.href = fallbackDest + '?portal=' + encodeURIComponent(portal);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

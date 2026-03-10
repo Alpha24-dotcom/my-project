@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - WRPlumb</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=20260222">
+    <link rel="stylesheet" href="css/nav.css?v=20260226a">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark client-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-wrench"></i> WRPlumb - Client Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clientNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="clientNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service_requests.html"><i class="fas fa-tools"></i> Service Requests</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quotations.html"><i class="fas fa-file-invoice-dollar"></i> Quotations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html"><i class="fas fa-project-diagram"></i> Job Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="invoices.html"><i class="fas fa-file-invoice"></i> Invoices</a></li>
+                    <li class="nav-item"><a class="nav-link" href="payments.html"><i class="fas fa-money-bill-wave"></i> Payments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="messages.html"><i class="fas fa-comments"></i> Messages</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="client-name">Client</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="logout.html">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1> Profile</h1>
+                <p class="text-muted mb-0">Keep your contact details updated for smoother project coordination.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 mb-3">
+                <div class="card mb-3">
+                    <div class="card-body text-center">
+                        <img id="profile-photo-preview" src="../image/294539416_407599744767669_1937739510480713048_n.jpg" alt="Profile Photo" class="profile-avatar mb-3">
+                        <h6 class="mb-1">Profile Photo</h6>
+                        <p class="text-muted small mb-3">Upload a clear photo for faster identification.</p>
+                        <form id="photo-form">
+                            <div class="mb-2">
+                                <input type="file" id="profile-photo-input" name="profile_photo" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" required>
+                            </div>
+                            <button class="btn btn-outline-primary w-100" type="submit">
+                                <i class="fas fa-image"></i> Upload Photo
+                            </button>
+                            <div class="form-text mt-2">Allowed: JPG, PNG, WEBP, GIF. Max 5MB.</div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="stat-value"><i class="fas fa-id-badge"></i></div>
+                        <div class="stat-label">Account Information</div>
+                        <p class="text-muted mt-2 mb-0 small">Your name, phone, and address are used for appointments, billing, and onsite updates.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div id="msg" class="alert d-none" role="alert"></div>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user-cog"></i> Profile Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="profile-form">
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input id="username" class="form-control" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input id="name" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input id="email" type="email" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input id="phone" class="form-control">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea id="address" class="form-control" rows="3"></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Save Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="js/notifications_bar.js?v=20260226a"></script>
+    <script>
+    const msg = document.getElementById('msg');
+    function showMsg(text, ok) {
+        msg.textContent = text;
+        msg.className = 'alert ' + (ok ? 'alert-success' : 'alert-danger');
+    }
+
+    function setProfilePhoto(url, fallbackName) {
+        const img = document.getElementById('profile-photo-preview');
+        if (!img) return;
+        if (url) {
+            img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+            return;
+        }
+        const initials = (fallbackName || 'C').trim().split(/\s+/).map(x => x[0] || '').join('').slice(0, 2).toUpperCase() || 'C';
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'><rect width='256' height='256' fill='#E8EFFF'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='92' font-family='Segoe UI, Arial, sans-serif' fill='#1D4ED8' font-weight='700'>${initials}</text></svg>`;
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    (async function () {
+        const auth = await Utils.checkClientAuth();
+        if (!auth || !auth.authenticated) return;
+        if (auth.client_name) {
+            const clientName = document.getElementById('client-name');
+            if (clientName) clientName.textContent = auth.client_name;
+        }
+        const data = await API.get('profile.php');
+        if (!data.success) {
+            if (data.redirect) window.location.href = data.redirect;
+            return;
+        }
+        const c = data.client || {};
+        document.getElementById('username').value = c.username || '';
+        document.getElementById('name').value = c.name || '';
+        document.getElementById('email').value = c.email || '';
+        document.getElementById('phone').value = c.phone || '';
+        document.getElementById('address').value = c.address || '';
+        setProfilePhoto(c.profile_photo_url || '', c.name || c.username || 'Client');
+    })();
+
+    document.getElementById('photo-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const input = document.getElementById('profile-photo-input');
+        const file = input.files && input.files[0] ? input.files[0] : null;
+        if (!file) {
+            showMsg('Please choose an image file.', false);
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('profile_photo', file);
+
+        try {
+            const res = await fetch(Utils.getClientApiPath('profile.php'), {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin'
+            });
+            const data = await res.json();
+            if (data.success) {
+                setProfilePhoto(data.profile_photo_url || '', document.getElementById('name').value || document.getElementById('username').value || 'Client');
+                showMsg(data.message || 'Profile photo updated.', true);
+                input.value = '';
+            } else {
+                showMsg(data.error || 'Failed to upload photo.', false);
+            }
+        } catch (err) {
+            showMsg('Upload failed. Please try again.', false);
+        }
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const payload = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            address: document.getElementById('address').value.trim()
+        };
+        const data = await API.put('profile.php', payload);
+        if (data.success) showMsg(data.message || 'Profile updated', true);
+        else showMsg(data.error || 'Failed to update profile', false);
+    });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

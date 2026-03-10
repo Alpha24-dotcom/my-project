@@ -1,0 +1,86 @@
+.client-navbar {
+    background: linear-gradient(100deg, #0ea5e9 0%, #38bdf8 55%, #60c9ff 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 24px rgba(8, 47, 73, 0.2);
+}
+
+.client-navbar .navbar-brand {
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: -0.01em;
+}
+
+.client-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.96) !important;
+    border-radius: 8px;
+    padding: 0.44rem 0.7rem;
+    margin: 0 0.1rem;
+    transition: all 0.18s ease;
+}
+
+.client-navbar .nav-link:hover {
+    background: rgba(2, 67, 109, 0.2);
+    color: #ffffff !important;
+}
+
+.client-navbar .nav-link.active {
+    background: rgba(3, 73, 118, 0.3);
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.client-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.client-navbar .dropdown-menu {
+    border: 1px solid #d8e5f2;
+    border-radius: 12px;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+}
+
+.client-navbar .dropdown-item:active {
+    background: #e8f2ff;
+    color: #1d4ed8;
+}
+
+.client-notif-nav .client-notif-toggle {
+    position: relative;
+    padding-right: 0.7rem;
+}
+
+.client-notif-badge {
+    position: absolute;
+    top: -3px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.42);
+}
+
+.client-notif-dropdown {
+    min-width: 320px;
+    max-width: 380px;
+    max-height: 360px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid #d8e5f2;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+}
+
+.client-notif-dropdown .dropdown-header {
+    font-weight: 700;
+}
+
+.client-notif-item {
+    white-space: normal;
+    line-height: 1.32;
+}

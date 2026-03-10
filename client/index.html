@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login - WRPlumb</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=20260221">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div class="client-login-bg">
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="login-card-wrapper">
+        <div class="login-card">
+            <div class="login-card-header">
+                <img src="../image/294539416_407599744767669_1937739510480713048_n.jpg" alt="WRPlumb Logo">
+                <h3>Client Portal</h3>
+                <p>Welcome back! Please login to continue</p>
+            </div>
+            
+            <div class="login-card-body">
+                <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+                
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user me-2 text-primary"></i>Username or Email
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="username" 
+                               name="username" 
+                               required 
+                               autofocus 
+                               placeholder="Enter your username or email"
+                               autocomplete="username">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-2 text-primary"></i>Password
+                        </label>
+                        <input type="password" 
+                               class="form-control form-control-lg" 
+                               id="password" 
+                               name="password" 
+                               required 
+                               placeholder="Enter your password"
+                               autocomplete="current-password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login to Portal
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-muted mb-3">
+                        Don't have an account? 
+                        <a href="register.html" class="register-link">Create one here</a>
+                    </p>
+                    <a href="../home.html" class="btn btn-outline-secondary back-btn">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Homepage
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+    <!-- Bootstrap JS (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/login.js?v=2"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

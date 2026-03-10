@@ -1,0 +1,371 @@
+﻿%% WRPlumb Physical Database Diagram
+%% Source: database/weplumb.sql
+%% Note: Runtime schema helpers may add optional columns/tables not present in this dump.
+erDiagram
+
+  appointment_invoices {
+    INT id PK
+    INT appointment_id FK
+    INT invoice_id FK
+    TIMESTAMP created_at
+  }
+
+  appointment_services {
+    INT id PK
+    INT appointment_id FK
+    INT service_id FK
+    VARCHAR description
+    DECIMAL quantity
+    DECIMAL unit_price
+    DECIMAL total_price
+    TIMESTAMP created_at
+  }
+
+  appointments {
+    INT appointment_id PK
+    INT client_id FK
+    INT manager_id FK
+    TEXT problem_description
+    VARCHAR location
+    VARCHAR contact_person
+    ENUM status
+    DATETIME appointment_date
+    TIMESTAMP created_at
+  }
+
+  archived_records {
+    BIGINT id PK
+    VARCHAR table_name
+    VARCHAR primary_key_name
+    BIGINT record_id
+    LONGTEXT snapshot_json
+    INT archived_by FK
+    VARCHAR archive_reason
+    TIMESTAMP archived_at
+    INT restored_by FK
+    DATETIME restored_at
+  }
+
+  audit_logs {
+    INT id PK
+    INT user_id FK
+    VARCHAR action
+    TEXT description
+    VARCHAR table_name
+    INT record_id
+    TIMESTAMP created_at
+  }
+
+  clients {
+    INT id PK
+    VARCHAR name
+    VARCHAR email
+    VARCHAR phone
+    TEXT address
+    TEXT notes
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    VARCHAR username
+    VARCHAR password
+    TINYINT email_verified
+    VARCHAR verification_token
+    DATETIME verification_token_expires
+    TINYINT phone_verified
+    VARCHAR phone_verification_code
+    DATETIME phone_verification_code_expires
+  }
+
+  file_attachments {
+    INT id PK
+    VARCHAR entity_type
+    INT entity_id
+    ENUM uploaded_by_type
+    INT uploaded_by_id
+    VARCHAR original_name
+    VARCHAR file_name
+    VARCHAR file_path
+    VARCHAR mime_type
+    BIGINT file_size
+    TINYINT is_public
+    TIMESTAMP created_at
+  }
+
+  inspections {
+    INT id PK
+    INT client_id FK
+    INT project_id FK
+    VARCHAR inspection_type
+    DATE inspection_date
+    ENUM status
+    TEXT notes
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT appointment_id FK
+    INT inspector_id FK
+    DECIMAL inspection_fee
+    TEXT inspection_report
+    TEXT problem_details
+    DATETIME completed_at
+  }
+
+  invoice_audit_history {
+    INT id PK
+    INT invoice_id FK
+    VARCHAR action_type
+    VARCHAR old_status
+    VARCHAR new_status
+    DECIMAL old_total_amount
+    DECIMAL new_total_amount
+    ENUM changed_by_type
+    INT changed_by_id
+    TEXT notes
+    TIMESTAMP created_at
+  }
+
+  invoice_items {
+    INT id PK
+    INT invoice_id FK
+    INT service_id FK
+    VARCHAR description
+    DECIMAL quantity
+    DECIMAL unit_price
+    DECIMAL total_price
+    TIMESTAMP created_at
+  }
+
+  invoices {
+    INT id PK
+    INT client_id FK
+    DATE invoice_date
+    DATE due_date
+    DECIMAL total_amount
+    ENUM status
+    TEXT description
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT project_id FK
+    DECIMAL tax_amount
+    DECIMAL discount_amount
+    DECIMAL grand_total
+  }
+
+  labor_materials {
+    INT material_id PK
+    INT project_id FK
+    VARCHAR item_name
+    ENUM item_type
+    DECIMAL quantity
+    DECIMAL unit_price
+    DECIMAL total_price
+    ENUM responsibility
+    ENUM status
+  }
+
+  notifications {
+    INT id PK
+    ENUM recipient_type
+    INT recipient_id
+    VARCHAR title
+    TEXT message
+    VARCHAR category
+    VARCHAR related_table
+    INT related_id
+    TINYINT is_read
+    DATETIME read_at
+    TIMESTAMP created_at
+  }
+
+  payment_schedules {
+    INT schedule_id PK
+    INT project_id FK
+    DECIMAL total_amount
+    DECIMAL downpayment_amount
+    DECIMAL remaining_amount
+    VARCHAR payment_notes
+    TEXT schedule_notes
+    TIMESTAMP created_at
+  }
+
+  payments {
+    INT id PK
+    INT client_id FK
+    INT invoice_id FK
+    DECIMAL amount
+    DATE payment_date
+    ENUM payment_method
+    ENUM status
+    TEXT notes
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT project_id FK
+    ENUM payment_type
+    VARCHAR reference_number
+    VARCHAR transaction_id
+  }
+
+  profile_photos {
+    INT id PK
+    ENUM owner_type
+    INT owner_id
+    VARCHAR original_name
+    VARCHAR file_name
+    VARCHAR file_path
+    VARCHAR mime_type
+    BIGINT file_size
+    TINYINT is_active
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  projects {
+    INT id PK
+    INT client_id FK
+    INT service_request_id FK
+    VARCHAR name
+    TEXT description
+    ENUM status
+    DATE start_date
+    DATE end_date
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT manager_id FK
+    INT inspection_id FK
+    VARCHAR project_name
+    ENUM materials_responsibility
+    DATE estimated_start_date
+    DATE estimated_end_date
+    DATE actual_start_date
+    DATE actual_completion_date
+    INT appointment_id
+  }
+
+  quotation_items {
+    INT id PK
+    INT quotation_id FK
+    VARCHAR description
+    DECIMAL quantity
+    DECIMAL unit_price
+    DECIMAL total_price
+    TIMESTAMP created_at
+  }
+
+  quotations {
+    INT id PK
+    INT client_id FK
+    DECIMAL total_amount
+    ENUM status
+    TEXT notes
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT project_id FK
+    DECIMAL labor_cost
+    DECIMAL materials_cost
+    DECIMAL additional_charges
+    DECIMAL inspection_fee_deduction
+    DECIMAL downpayment_percentage
+    DECIMAL downpayment_amount
+    DATETIME approved_at
+  }
+
+  receipts {
+    INT receipt_id PK
+    INT project_id FK
+    INT payment_id FK
+    VARCHAR receipt_number
+    DECIMAL total_paid
+    ENUM email_status
+    DATETIME generated_at
+    VARCHAR sent_to_email
+  }
+
+  roles {
+    INT role_id PK
+    VARCHAR role_name
+  }
+
+  service_request_attachments {
+    INT id PK
+    INT service_request_id FK
+    INT client_id FK
+    VARCHAR original_name
+    VARCHAR file_name
+    VARCHAR file_path
+    VARCHAR mime_type
+    BIGINT file_size
+    TIMESTAMP uploaded_at
+  }
+
+  service_requests {
+    INT id PK
+    INT client_id FK
+    VARCHAR service_type
+    TEXT description
+    ENUM status
+    ENUM priority
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  services {
+    INT service_id PK
+    VARCHAR name
+    VARCHAR category
+    DECIMAL base_price
+    INT default_duration_minutes
+    TINYINT is_active
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+  }
+
+  users {
+    INT id PK
+    VARCHAR username
+    VARCHAR password
+    VARCHAR full_name
+    VARCHAR email
+    ENUM status
+    ENUM availability
+    TIMESTAMP created_at
+    TIMESTAMP updated_at
+    INT role_id FK
+    VARCHAR contact_number
+    VARCHAR address
+  }
+
+  clients ||--o{ appointments : "id -> client_id"
+  users ||--o{ appointments : "id -> manager_id"
+  users ||--o{ audit_logs : "id -> user_id"
+  appointments ||--o{ inspections : "appointment_id -> appointment_id"
+  clients ||--o{ inspections : "id -> client_id"
+  users ||--o{ inspections : "id -> inspector_id"
+  projects ||--o{ inspections : "id -> project_id"
+  clients ||--o{ invoices : "id -> client_id"
+  projects ||--o{ invoices : "id -> project_id"
+  projects ||--o{ labor_materials : "id -> project_id"
+  clients ||--o{ payments : "id -> client_id"
+  invoices ||--o{ payments : "id -> invoice_id"
+  projects ||--o{ payments : "id -> project_id"
+  projects ||--o{ payment_schedules : "id -> project_id"
+  clients ||--o{ projects : "id -> client_id"
+  inspections ||--o{ projects : "id -> inspection_id"
+  users ||--o{ projects : "id -> manager_id"
+  service_requests ||--o{ projects : "id -> service_request_id"
+  clients ||--o{ quotations : "id -> client_id"
+  projects ||--o{ quotations : "id -> project_id"
+  quotations ||--o{ quotation_items : "id -> quotation_id"
+  payments ||--o{ receipts : "id -> payment_id"
+  projects ||--o{ receipts : "id -> project_id"
+  clients ||--o{ service_requests : "id -> client_id"
+  appointments ||--o{ appointment_services : "appointment_id -> appointment_id"
+  services ||--o{ appointment_services : "service_id -> service_id"
+  invoices ||--o{ invoice_items : "id -> invoice_id"
+  services ||--o{ invoice_items : "service_id -> service_id"
+  appointments ||--o{ appointment_invoices : "appointment_id -> appointment_id"
+  invoices ||--o{ appointment_invoices : "id -> invoice_id"
+  roles ||--o{ users : "role_id -> role_id"
+  service_requests ||--o{ service_request_attachments : "id -> service_request_id"
+  clients ||--o{ service_request_attachments : "id -> client_id"
+  invoices ||--o{ invoice_audit_history : "id -> invoice_id"
+  users ||--o{ archived_records : "id -> archived_by"
+  users ||--o{ archived_records : "id -> restored_by"
+

@@ -1,0 +1,52 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /WRPlumb/
+
+    # Backward compatibility for old root-level portal pages.
+    RewriteRule ^admin_home\.html$ admin/home.html [R=301,L,NE,QSA]
+    RewriteRule ^admin_login\.html$ admin/login.html [R=301,L,NE,QSA]
+    RewriteRule ^dashboard\.html$ admin/dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^dashboard\.php$ admin/dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^staff_home\.html$ staff/home.html [R=301,L,NE,QSA]
+    RewriteRule ^staff_login\.html$ staff/login.html [R=301,L,NE,QSA]
+    RewriteRule ^staff_dashboard\.html$ staff/dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^staff_dashboard\.php$ staff/dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^hr_dashboard\.html$ staff/hr_dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^hr_dashboard\.php$ staff/hr_dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^inspector_dashboard\.html$ staff/inspector_dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^inspector_dashboard\.php$ staff/inspector_dashboard.html [R=301,L,NE,QSA]
+    RewriteRule ^logout\.html$ auth/logout.html [R=301,L,NE,QSA]
+
+    # Keep admin dashboard canonical as .html while serving PHP controller.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*admin/dashboard\.php(?:\?|\s) [NC]
+    RewriteRule ^admin/dashboard\.php$ admin/dashboard.html [R=302,L,NE,QSA]
+    RewriteRule ^admin/dashboard\.html$ admin/dashboard.php [L,QSA]
+
+    # Keep staff dashboard canonical as .html while serving PHP controller.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*staff/dashboard\.php(?:\?|\s) [NC]
+    RewriteRule ^staff/dashboard\.php$ staff/dashboard.html [R=302,L,NE,QSA]
+    RewriteRule ^staff/dashboard\.html$ staff/dashboard.php [L,QSA]
+
+    # Keep HR dashboard canonical as .html while serving PHP controller.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*staff/hr_dashboard\.php(?:\?|\s) [NC]
+    RewriteRule ^staff/hr_dashboard\.php$ staff/hr_dashboard.html [R=302,L,NE,QSA]
+    RewriteRule ^staff/hr_dashboard\.html$ staff/hr_dashboard.php [L,QSA]
+
+    # Keep Inspector dashboard canonical as .html while serving PHP controller.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*staff/inspector_dashboard\.php(?:\?|\s) [NC]
+    RewriteRule ^staff/inspector_dashboard\.php$ staff/inspector_dashboard.html [R=302,L,NE,QSA]
+    RewriteRule ^staff/inspector_dashboard\.html$ staff/inspector_dashboard.php [L,QSA]
+
+    # Keep module URLs canonical as .html while preserving existing PHP handlers.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*modules/([^\s?]+)\.php(?:\?|\s) [NC]
+    RewriteRule ^modules/(.+)\.php$ modules/$1.html [R=302,L,NE,QSA]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^modules/(.+)\.html$ modules/$1.php [L,QSA]
+</IfModule>

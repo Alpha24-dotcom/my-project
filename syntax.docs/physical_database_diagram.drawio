@@ -1,0 +1,193 @@
+﻿<mxfile host="app.diagrams.net" version="29.2.9">
+  <diagram id="wrplumb-physical-db" name="Physical Database">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="4200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;appointment_invoices&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK appointment_id : INT&lt;br&gt;FK invoice_id : INT&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="300" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;appointment_services&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK appointment_id : INT&lt;br&gt;FK service_id : INT&lt;br&gt;description : VARCHAR&lt;br&gt;quantity : DECIMAL&lt;br&gt;unit_price : DECIMAL&lt;br&gt;total_price : DECIMAL&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;appointments&lt;/b&gt;&lt;br&gt;PK appointment_id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;FK manager_id : INT&lt;br&gt;problem_description : TEXT&lt;br&gt;location : VARCHAR&lt;br&gt;contact_person : VARCHAR&lt;br&gt;status : ENUM&lt;br&gt;appointment_date : DATETIME&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;archived_records&lt;/b&gt;&lt;br&gt;PK id : BIGINT&lt;br&gt;table_name : VARCHAR&lt;br&gt;primary_key_name : VARCHAR&lt;br&gt;record_id : BIGINT&lt;br&gt;snapshot_json : LONGTEXT&lt;br&gt;FK archived_by : INT&lt;br&gt;archive_reason : VARCHAR&lt;br&gt;archived_at : TIMESTAMP&lt;br&gt;FK restored_by : INT&lt;br&gt;restored_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="40" width="300" height="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;audit_logs&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK user_id : INT&lt;br&gt;action : VARCHAR&lt;br&gt;description : TEXT&lt;br&gt;table_name : VARCHAR&lt;br&gt;record_id : INT&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="300" height="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;clients&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;name : VARCHAR&lt;br&gt;email : VARCHAR&lt;br&gt;phone : VARCHAR&lt;br&gt;address : TEXT&lt;br&gt;notes : TEXT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;username : VARCHAR&lt;br&gt;password : VARCHAR&lt;br&gt;email_verified : TINYINT&lt;br&gt;verification_token : VARCHAR&lt;br&gt;verification_token_expires : DATETIME&lt;br&gt;phone_verified : TINYINT&lt;br&gt;phone_verification_code : VARCHAR&lt;br&gt;phone_verification_code_expires : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="540" width="300" height="336" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;file_attachments&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;entity_type : VARCHAR&lt;br&gt;entity_id : INT&lt;br&gt;uploaded_by_type : ENUM&lt;br&gt;uploaded_by_id : INT&lt;br&gt;original_name : VARCHAR&lt;br&gt;file_name : VARCHAR&lt;br&gt;file_path : VARCHAR&lt;br&gt;mime_type : VARCHAR&lt;br&gt;file_size : BIGINT&lt;br&gt;is_public : TINYINT&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="540" width="300" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;inspections&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;FK project_id : INT&lt;br&gt;inspection_type : VARCHAR&lt;br&gt;inspection_date : DATE&lt;br&gt;status : ENUM&lt;br&gt;notes : TEXT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK appointment_id : INT&lt;br&gt;FK inspector_id : INT&lt;br&gt;inspection_fee : DECIMAL&lt;br&gt;inspection_report : TEXT&lt;br&gt;problem_details : TEXT&lt;br&gt;completed_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="540" width="300" height="318" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;invoice_audit_history&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK invoice_id : INT&lt;br&gt;action_type : VARCHAR&lt;br&gt;old_status : VARCHAR&lt;br&gt;new_status : VARCHAR&lt;br&gt;old_total_amount : DECIMAL&lt;br&gt;new_total_amount : DECIMAL&lt;br&gt;changed_by_type : ENUM&lt;br&gt;changed_by_id : INT&lt;br&gt;notes : TEXT&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1040" width="300" height="246" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;invoice_items&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK invoice_id : INT&lt;br&gt;FK service_id : INT&lt;br&gt;description : VARCHAR&lt;br&gt;quantity : DECIMAL&lt;br&gt;unit_price : DECIMAL&lt;br&gt;total_price : DECIMAL&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1040" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;invoices&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;invoice_date : DATE&lt;br&gt;due_date : DATE&lt;br&gt;total_amount : DECIMAL&lt;br&gt;status : ENUM&lt;br&gt;description : TEXT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK project_id : INT&lt;br&gt;tax_amount : DECIMAL&lt;br&gt;discount_amount : DECIMAL&lt;br&gt;grand_total : DECIMAL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1040" width="300" height="282" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;labor_materials&lt;/b&gt;&lt;br&gt;PK material_id : INT&lt;br&gt;FK project_id : INT&lt;br&gt;item_name : VARCHAR&lt;br&gt;item_type : ENUM&lt;br&gt;quantity : DECIMAL&lt;br&gt;unit_price : DECIMAL&lt;br&gt;total_price : DECIMAL&lt;br&gt;responsibility : ENUM&lt;br&gt;status : ENUM" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1040" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;notifications&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;recipient_type : ENUM&lt;br&gt;recipient_id : INT&lt;br&gt;title : VARCHAR&lt;br&gt;message : TEXT&lt;br&gt;category : VARCHAR&lt;br&gt;related_table : VARCHAR&lt;br&gt;related_id : INT&lt;br&gt;is_read : TINYINT&lt;br&gt;read_at : DATETIME&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1540" width="300" height="246" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;payment_schedules&lt;/b&gt;&lt;br&gt;PK schedule_id : INT&lt;br&gt;FK project_id : INT&lt;br&gt;total_amount : DECIMAL&lt;br&gt;downpayment_amount : DECIMAL&lt;br&gt;remaining_amount : DECIMAL&lt;br&gt;payment_notes : VARCHAR&lt;br&gt;schedule_notes : TEXT&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1540" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;payments&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;FK invoice_id : INT&lt;br&gt;amount : DECIMAL&lt;br&gt;payment_date : DATE&lt;br&gt;payment_method : ENUM&lt;br&gt;status : ENUM&lt;br&gt;notes : TEXT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK project_id : INT&lt;br&gt;payment_type : ENUM&lt;br&gt;reference_number : VARCHAR&lt;br&gt;transaction_id : VARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1540" width="300" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;profile_photos&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;owner_type : ENUM&lt;br&gt;owner_id : INT&lt;br&gt;original_name : VARCHAR&lt;br&gt;file_name : VARCHAR&lt;br&gt;file_path : VARCHAR&lt;br&gt;mime_type : VARCHAR&lt;br&gt;file_size : BIGINT&lt;br&gt;is_active : TINYINT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1540" width="300" height="246" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;projects&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;FK service_request_id : INT&lt;br&gt;name : VARCHAR&lt;br&gt;description : TEXT&lt;br&gt;status : ENUM&lt;br&gt;start_date : DATE&lt;br&gt;end_date : DATE&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK manager_id : INT&lt;br&gt;FK inspection_id : INT&lt;br&gt;project_name : VARCHAR&lt;br&gt;materials_responsibility : ENUM&lt;br&gt;estimated_start_date : DATE&lt;br&gt;estimated_end_date : DATE&lt;br&gt;actual_start_date : DATE&lt;br&gt;actual_completion_date : DATE&lt;br&gt;appointment_id : INT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2040" width="300" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;quotation_items&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK quotation_id : INT&lt;br&gt;description : VARCHAR&lt;br&gt;quantity : DECIMAL&lt;br&gt;unit_price : DECIMAL&lt;br&gt;total_price : DECIMAL&lt;br&gt;created_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="2040" width="300" height="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;quotations&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;total_amount : DECIMAL&lt;br&gt;status : ENUM&lt;br&gt;notes : TEXT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK project_id : INT&lt;br&gt;labor_cost : DECIMAL&lt;br&gt;materials_cost : DECIMAL&lt;br&gt;additional_charges : DECIMAL&lt;br&gt;inspection_fee_deduction : DECIMAL&lt;br&gt;downpayment_percentage : DECIMAL&lt;br&gt;downpayment_amount : DECIMAL&lt;br&gt;approved_at : DATETIME" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="2040" width="300" height="318" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;receipts&lt;/b&gt;&lt;br&gt;PK receipt_id : INT&lt;br&gt;FK project_id : INT&lt;br&gt;FK payment_id : INT&lt;br&gt;receipt_number : VARCHAR&lt;br&gt;total_paid : DECIMAL&lt;br&gt;email_status : ENUM&lt;br&gt;generated_at : DATETIME&lt;br&gt;sent_to_email : VARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="2040" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;roles&lt;/b&gt;&lt;br&gt;PK role_id : INT&lt;br&gt;role_name : VARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2540" width="300" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="&lt;b&gt;service_request_attachments&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK service_request_id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;original_name : VARCHAR&lt;br&gt;file_name : VARCHAR&lt;br&gt;file_path : VARCHAR&lt;br&gt;mime_type : VARCHAR&lt;br&gt;file_size : BIGINT&lt;br&gt;uploaded_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="2540" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="&lt;b&gt;service_requests&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;FK client_id : INT&lt;br&gt;service_type : VARCHAR&lt;br&gt;description : TEXT&lt;br&gt;status : ENUM&lt;br&gt;priority : ENUM&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="2540" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="&lt;b&gt;services&lt;/b&gt;&lt;br&gt;PK service_id : INT&lt;br&gt;name : VARCHAR&lt;br&gt;category : VARCHAR&lt;br&gt;base_price : DECIMAL&lt;br&gt;default_duration_minutes : INT&lt;br&gt;is_active : TINYINT&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="2540" width="300" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;users&lt;/b&gt;&lt;br&gt;PK id : INT&lt;br&gt;username : VARCHAR&lt;br&gt;password : VARCHAR&lt;br&gt;full_name : VARCHAR&lt;br&gt;email : VARCHAR&lt;br&gt;status : ENUM&lt;br&gt;availability : ENUM&lt;br&gt;created_at : TIMESTAMP&lt;br&gt;updated_at : TIMESTAMP&lt;br&gt;FK role_id : INT&lt;br&gt;contact_number : VARCHAR&lt;br&gt;address : VARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;strokeColor=#1f2937;fillColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3040" width="300" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="id -&gt; manager_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="id -&gt; user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="appointment_id -&gt; appointment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="4" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="id -&gt; inspector_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="id -&gt; invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="12" target="16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="id -&gt; inspection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="9" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="id -&gt; manager_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="id -&gt; service_request_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="24" target="18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="46" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="47" value="id -&gt; quotation_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="20" target="19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="48" value="id -&gt; payment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="16" target="21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="49" value="id -&gt; project_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="18" target="21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="50" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="appointment_id -&gt; appointment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="4" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="52" value="service_id -&gt; service_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="25" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="53" value="id -&gt; invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="12" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="service_id -&gt; service_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="25" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="55" value="appointment_id -&gt; appointment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="4" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="id -&gt; invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="12" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="57" value="role_id -&gt; role_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="22" target="26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="58" value="id -&gt; service_request_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="24" target="23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="59" value="id -&gt; client_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="7" target="23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="60" value="id -&gt; invoice_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="12" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="61" value="id -&gt; archived_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="62" value="id -&gt; restored_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6b7280;fontSize=10;" edge="1" parent="1" source="26" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
